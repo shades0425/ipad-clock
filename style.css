@@ -1,0 +1,82 @@
+/* iOS 12 の Safari 向け：flex の gap・clamp()・inset・aspect-ratio は使わない */
+:root {
+  --panel: #0f3b40; --panel-ink: #ffffff; --panel-dim: rgba(255,255,255,.8);
+  --panel-red: #ffb8ab; --panel-blue: #a9d4ff; --panel-line: rgba(255,255,255,.25);
+  --bg: #ffffff; --ink: #14201f; --dim: #5b6a69; --line: #d5dddc;
+  --red: #c4281b; --blue: #1c5fae; --today: #0f3b40; --today-ink: #ffffff;
+}
+.dark {
+  --panel: #000000; --panel-ink: #d9e2e1; --panel-dim: rgba(255,255,255,.62);
+  --panel-red: #e08a7c; --panel-blue: #82aedb; --panel-line: rgba(255,255,255,.18);
+  --bg: #0b1212; --ink: #cfd9d8; --dim: #83918f; --line: #223130;
+  --red: #e87a6b; --blue: #78aee6; --today: #cfd9d8; --today-ink: #0b1212;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+/* 1rem = 画面幅 1024pt（縦置きは 768pt）のとき 10px */
+html { font-size: calc(100vw / 102.4); -webkit-text-size-adjust: 100%; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  display: flex; background: var(--bg); color: var(--ink);
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+}
+#now {
+  width: 43rem; flex: none; display: flex; flex-direction: column; justify-content: space-between;
+  padding: 5.2rem 3.2rem 3.6rem; background: var(--panel); color: var(--panel-ink);
+  -webkit-transition: background-color .3s; transition: background-color .3s;
+}
+#clock, #date, .n, .mini td, #title b { font-family: "Avenir Next", "Hiragino Sans", sans-serif; }
+#clock { display: flex; font-size: 14.2rem; font-weight: 500; line-height: 1; margin: 0 -.6rem; cursor: pointer; }
+/* 数字ごとに幅を固定し、時刻が変わっても横に揺れないようにする */
+#clock i { width: 8.7rem; text-align: center; font-style: normal; }
+#clock b { width: 3rem; text-align: center; font-weight: 500; margin-top: -.09em; }
+#sec { height: .3rem; margin: 1.6rem 0 2.4rem; background: var(--panel-line); }
+#sec span { display: block; height: 100%; width: 0; background: var(--panel-ink); }
+#date { font-size: 4rem; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+#sub { margin-top: .8rem; font-size: 1.8rem; line-height: 1.5; color: var(--panel-dim); }
+#sub em { font-style: normal; color: var(--panel-red); margin-left: 1.2rem; }
+
+.mini h2 { font-size: 1.9rem; font-weight: 600; margin-bottom: .8rem; }
+.mini table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.mini th { font-size: 1.3rem; font-weight: 400; color: var(--panel-dim); height: 2.6rem; }
+.mini td { font-size: 1.9rem; font-weight: 500; text-align: center; height: 3.4rem; }
+.mini .sat { color: var(--panel-blue); }
+.mini .sun, .mini .hol { color: var(--panel-red); }
+
+#cal { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 3.2rem 0 1.6rem; }
+#cal header { flex: none; display: flex; align-items: center; height: 6rem; padding: 0 1.4rem 0 2.6rem; }
+#title { flex: 1; font-size: 2.2rem; font-weight: 600; white-space: nowrap; }
+#title b { font-size: 5rem; font-weight: 600; margin: 0 .3rem 0 1rem; }
+button { -webkit-appearance: none; appearance: none; border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer; }
+#back { visibility: hidden; height: 4.4rem; padding: 0 1.4rem; margin-right: .6rem; font-size: 1.5rem; font-weight: 600; border: 1px solid var(--dim); border-radius: .6rem; }
+.away #back { visibility: visible; }
+.arrow { width: 4.8rem; height: 4.8rem; }
+.arrow svg { display: block; width: 2.8rem; height: 2.8rem; margin: 0 auto; fill: none; stroke: currentColor; stroke-width: 2; }
+.arrow[disabled] { opacity: .25; }
+button:focus { outline: none; }
+button:focus-visible { outline: 2px solid var(--blue); }
+
+#view { flex: 1; min-height: 0; overflow: hidden; position: relative; margin-top: 1rem; }
+#strip { position: absolute; top: 0; left: -100%; width: 300%; height: 100%; display: flex; will-change: transform; }
+.month { width: 33.3333%; height: 100%; padding: 0 1.8rem; display: flex; flex-direction: column; }
+.week { flex: 1; min-height: 0; display: flex; border-top: 1px solid var(--line); }
+.week.head { flex: none; height: 3.4rem; border: 0; font-size: 1.5rem; font-weight: 600; color: var(--dim); }
+.week > div { width: 14.2857%; padding-top: .8rem; text-align: center; }
+.week.head > div { padding-top: .4rem; }
+.n { display: block; width: 5rem; height: 4.6rem; line-height: 4.6rem; margin: 0 auto; font-size: 3.1rem; font-weight: 600; border-radius: .6rem; }
+.h { display: block; margin-top: .3rem; font-size: 1.3rem; line-height: 1.3; white-space: nowrap; }
+.sat { color: var(--blue); }
+.sun, .hol { color: var(--red); }
+.today .n { background: var(--today); color: var(--today-ink); }
+
+@media (orientation: portrait) {
+  html { font-size: calc(100vw / 76.8); }
+  body { flex-direction: column; }
+  #now { width: auto; flex-direction: row; padding: 4.4rem 3rem 3rem; }
+  #clockbox { width: 37rem; }
+  #next { width: 29rem; }
+  .mini td { height: 3.1rem; font-size: 1.7rem; }
+  .n { font-size: 3.6rem; width: 5.6rem; height: 5.4rem; line-height: 5.4rem; }
+  .h { font-size: 1.4rem; }
+}

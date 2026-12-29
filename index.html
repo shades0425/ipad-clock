@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>時計とカレンダー</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="時計">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="now" aria-label="現在の日時">
+  <div id="clockbox">
+    <div id="clock" role="button" aria-label="明るい表示と暗い表示を切り替える"><i></i><i></i><b>:</b><i></i><i></i></div>
+    <div id="sec"><span></span></div>
+    <div id="date"></div>
+    <div id="sub"></div>
+  </div>
+  <div id="next"></div>
+</section>
+<main id="cal">
+  <header>
+    <h1 id="title"></h1>
+    <button id="back" type="button">今月に戻る</button>
+    <button id="prev" class="arrow" type="button" aria-label="前の月"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button id="fwd" class="arrow" type="button" aria-label="次の月"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </header>
+  <div id="view"><div id="strip"></div></div>
+</main>
+<script src="holidays.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
